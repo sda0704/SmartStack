@@ -25,7 +25,7 @@ namespace Lists
         {
             if (capacity < 0)
             {
-                throw new ArgumentException("");
+                throw new ArgumentException("Емкость не может быть отрицательной");
             }
             _items = new T[capacity];
             _count = 0;
@@ -74,11 +74,12 @@ namespace Lists
                 Array.Resize(ref _items, newCapacity);
             }
 
+        
             for (int i = 0; i < itemsCount; i++)
             {
-                _items[_count + i] = itemsArray[i];
+                _items[_count + i] = itemsArray[itemsCount - 1 - i]; 
             }
-            _count = itemsCount;
+            _count += itemsCount;
         }
 
         public T Pop()
